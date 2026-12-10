@@ -1,6 +1,6 @@
 [package]
 name = "jiangcai-jufe-master-thesis"
-version = "0.1.1"
+version = "0.1.2"
 entrypoint = "lib.typ"
 authors = ["MaxforCherubim"]
 license = "MIT"
@@ -8,8 +8,7 @@ description = "江西财经大学硕士论文模板，jiangcai-jufe-master-thesi
 repository = "https://github.com/MaxforCherubim/Jufe-master-thesis-Typst-template"
 keywords = ["Jiangxi University of Finance and Economics", "thesis"]
 categories = ["thesis"]
-exclude = ["images"]
-compiler = "0.14.2"
+compiler = "0.15.1"
 
 [template]
 path = "template"

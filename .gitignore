@@ -4,3 +4,10 @@
 /references/modern-nju-thesis
 *.baiduyun.*
 ~$*.doc*
+
+# AI 会话历史归档（仅本地保留，不提交、不发布）
+/.ai-history/
+CLAUDE.md
+# 真实论文开发副本与 Word 参照件（版式比对用，不发布）
+/work/
+

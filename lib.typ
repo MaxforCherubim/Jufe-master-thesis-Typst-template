@@ -86,9 +86,13 @@
 /*
  * 全角句读按 Word 远东版式：Typst 两端对齐可压 0.5em、Word 仅压约 0.05em，致换行偏晚；
  * lang:"en" 关掉压缩胶（字形仍全角）；开括号侧两引擎仅差 0.22pt，不处理
+ *
+ * 右全角标点（）】》」』）后紧跟弯引号（”’）时二者须作为整体匹配进同一个 text 元素：
+ * 若各自独立成元素，边界会被插入约 0.25em 宽缝（issue#2「“（1）”」左右间隔异常）；
+ * 同段落只能挂这一条标点 regex（两条重叠 regex 会连锁扰乱全篇标点间距，0.15.1 实测）
  */
 #let show-word-punct(body) = {
-  show regex("[，。、；：！？）】》」』”’]"): it => text(lang: "en", it.text)
+  show regex("[）】》」』][”’]|[，。、；：！？）】》」』”’]"): it => text(lang: "en", it.text)
   body
 }
 
@@ -112,6 +116,9 @@
 
   // 设置标题格式
   show heading: set text(weight: "regular")
+  // 标题严禁两端对齐：多行标题若继承正文 justify:true 会被拉出忽宽忽窄字距；
+  // 单行标题左对齐/居中不受影响（typst-cjk skill）
+  show heading: set par(justify: false)
   /*
    * H1 块样式走 show-set 而非 show 函数体内的 set：函数体内的 set 位于
    * realization 链最深处，任何内层作用域（摘要/目录等前置部分）都盖不过，
@@ -234,25 +241,32 @@
 
   /*
    * 行节奏固定 19.56pt（top-edge 0.86em + leading 0.77em，与 docx docGrid 实测 19.53 一致）；
-   * spacing 与 leading 同值：自定义 edge 后段界节奏 = top-edge + spacing，同值则段间节奏不中断
+   * spacing 与 leading 同值：自定义 edge 后段界节奏 = top-edge + spacing，同值则段间节奏不中断；
+   * linebreaks:"optimized" 为 typst-cjk skill 推荐写法（justify:true 本就隐含 optimized，
+   * 显式写出便于对照；实测 0 页差异）
    */
   set par(
     justify: true,
     first-line-indent: (amount: 2em, all: true),
     leading: 0.77em,
     spacing: 0.77em,
+    linebreaks: "optimized",
   )
 
   /*
    * 行盒上下边按 0.86/0.14em 切分，中英文行盒同为 1em，TNR 与宋体行距统一；
    * covers:"latin-in-cjk" 使 TNR 只认领西文字符、不抢引号等中西共有标点；
    * 西文引号输 ASCII 经 smartquote 后由下条规则钉回 TNR 半角（typst-doc-cn FAQ 方案）
+   *
+   * region 用 "hk"（typst-cjk skill 默认）：全角标点保持整字宽、不做相邻标点挤压。
+   * 代价是 "“（" 相邻时引号与括号之间会留出小空隙（Word 会压缩该对），此组合罕见，
+   * 接受取舍；收尾标点另由 show-word-punct 关压缩胶对齐 Word 换行
    */
   set text(
     font: ((name: "Times New Roman", covers: "latin-in-cjk"), "SimSun"),
     size: zh(-4),
     lang: "zh",
-    region: "cn",
+    region: "hk",
     top-edge: 0.86em,
     bottom-edge: 0.14em,
   )
@@ -880,6 +894,7 @@
     first-line-indent: (amount: 2em, all: true),
     leading: 0.77em,
     spacing: 0.77em,
+    linebreaks: "optimized",
   )
 
   [
@@ -1154,7 +1169,9 @@
  * 标题外置（bibliography 用 title: none：其内部标题与后置附录/致谢标题互触"布局不收敛"）；
  * 文献表链接局部蓝色、不影响 outline 链接；
  * 样式为内置 gb-7714-2015-numeric（顺序编码制，与 GB/T 7714—2025 著录格式基本一致，
- * 合并引用压缩格式由内置样式控制）；bib 须项目根绝对路径（如 "/refs.bib"）并在项目根编译
+ * 合并引用压缩格式由内置样式控制）；
+ * bib 传 path 值（如 path("./refs.bib")）而非裸字符串：字符串在包内函数中会按包根解析，
+ * 用户项目里的 refs.bib 不生效；path 在用户文件构造，基准锚定调用方文件，仓库与 typst init 通用
  */
 #let references(
   bib,

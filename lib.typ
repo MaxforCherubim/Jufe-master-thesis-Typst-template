@@ -258,15 +258,16 @@
    * covers:"latin-in-cjk" 使 TNR 只认领西文字符、不抢引号等中西共有标点；
    * 西文引号输 ASCII 经 smartquote 后由下条规则钉回 TNR 半角（typst-doc-cn FAQ 方案）
    *
-   * region 用 "hk"（typst-cjk skill 默认）：全角标点保持整字宽、不做相邻标点挤压。
-   * 代价是 "“（" 相邻时引号与括号之间会留出小空隙（Word 会压缩该对），此组合罕见，
-   * 接受取舍；收尾标点另由 show-word-punct 关压缩胶对齐 Word 换行
+   * region 用 "cn"（2026-12-11 由 "hk" 改回，修 issue#2）：全角标点保持整字宽并对相邻标点做
+   * 挤压，"“（" 之间不再留缝，与 Word 一致。断行与 hk 版本逐页相同。
+   * 注意 "”。"（引号紧跟句号）之间的约 6.6pt 间隔是 Word REF 原生行为，勿再压缩。
+   * 收尾标点另由 show-word-punct 关压缩胶对齐 Word 换行
    */
   set text(
     font: ((name: "Times New Roman", covers: "latin-in-cjk"), "SimSun"),
     size: zh(-4),
     lang: "zh",
-    region: "hk",
+    region: "cn",
     top-edge: 0.86em,
     bottom-edge: 0.14em,
   )

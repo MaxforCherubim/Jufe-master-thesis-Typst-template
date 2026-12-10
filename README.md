@@ -2,13 +2,13 @@
 
 [![江西财经大学logo](assets/江西财经大学-logo.svg)](https://www.jxufe.edu.cn/)
 
-# 江西财经大学硕士毕业论文Typst模板 {#江西财经大学硕士毕业论文typst模板}
+# 江西财经大学硕士毕业论文Typst模板
 
 ![GitHub License](https://img.shields.io/github/license/MaxforCherubim/jufe-master-thesis-Typst-template)
 
 为酱菜学子提供方便好用的硕士毕业论文Typst模板
 
-## 目录 {#目录}
+## 目录
 
 - [江西财经大学硕士毕业论文Typst模板](#江西财经大学硕士毕业论文typst模板)
   - [目录](#目录)
@@ -24,16 +24,16 @@
   - [联系方式](#联系方式)
   - [许可证信息](#许可证信息)
 
-## 项目概述 {#项目概述}
+## 项目概述
 
 - 本项目为[江西财经大学硕士毕业论文全流程](https://github.com/MaxforCherubim/jufe-master-thesis-process)的子项目
 - 在[Github](https://github.com/MaxforCherubim/jufe-master-thesis-Typst-template)和[Gitee](https://gitee.com/maxforcherubim/jufe-master-thesis-Typst-template)上同步更新
 
 > [Typst](https://typst.app/)是一款可编程标记语言，定位与[$\LaTeX$](https://www.latex-project.org/)相似，编译速度快、安装轻便、语法直观。
 
-## 使用方法 {#使用方法}
+## 使用方法
 
-### 安装与编译 {#安装与编译}
+### 安装与编译
 
 1.  安装 Typst（[官方教程](https://typst.app/docs/tutorial/)；macOS 可用 `brew`）
 2.  在 VSCode 中安装 Tinymist Typst 插件
@@ -53,7 +53,7 @@ typst compile template/thesis.typ --root . --font-path fonts
 { "tinymist.fontPaths": ["fonts"] }
 ```
 
-### 版本模式 {#版本模式}
+### 版本模式
 
 同一源文件可产出三种版本，由 `#version-mode.update(...)` 控制，命令行可用 `--input` 临时指定：
 
@@ -67,7 +67,7 @@ typst compile template/thesis.typ --root . --font-path fonts
 typst compile template/thesis.typ blind.pdf --root . --font-path fonts --input mode=blind
 ```
 
-### 功能一览 {#功能一览}
+### 功能一览
 
 - **三线表**：`tlt()` 从 xlsx 读取数据自动生成，跨页自动续表（标注"续表"并重复表头）
 - **中英双语目录**：标题旁标注 `#en[English Title]`，英文目录自动提取
@@ -77,7 +77,7 @@ typst compile template/thesis.typ blind.pdf --root . --font-path fonts --input m
 
 > `template/thesis.typ` 既是功能示例也是使用教程，各功能均可直接对照模仿。
 
-## 文档结构 {#文档结构}
+## 文档结构
 
 ``` bash
 #cover(...)       封面
@@ -92,7 +92,7 @@ typst compile template/thesis.typ blind.pdf --root . --font-path fonts --input m
 
 前置部分罗马数字页码，正文阿拉伯数字从 1 起；奇偶页页眉分别显示论文标题与章标题。
 
-## 功能速查 {#功能速查}
+## 功能速查
 
 | 功能 | 写法 |
 |------------------------------------|------------------------------------|
@@ -112,7 +112,7 @@ typst compile template/thesis.typ blind.pdf --root . --font-path fonts --input m
 | 附录 / 致谢 | `#appendix[...]`；`#thanks[...]` |
 | 占位文本 | `#kouhu(builtin-text: "aspirin", indices: 1, length: 100)` |
 
-## 注意事项 {#注意事项}
+## 注意事项
 
 **优点：**
 
@@ -129,18 +129,18 @@ typst compile template/thesis.typ blind.pdf --root . --font-path fonts --input m
 
 遇到任何问题欢迎在[讨论区](https://github.com/MaxforCherubim/jufe-master-thesis-Typst-template/discussions)提问，或提交 [issues](https://github.com/MaxforCherubim/jufe-master-thesis-Typst-template/issues)。
 
-## 贡献指南 {#贡献指南}
+## 贡献指南
 
 - 欢迎提交反馈——问题、建议、小白问题都可以在讨论区交流，**所有互动都会成为后来者的学习资料**
 - 欢迎提交 PR 参与开发
 
-## 联系方式 {#联系方式}
+## 联系方式
 
 - 作者：章迎潭，本科17级经济统计1班，硕士23级应用统计2班
 - 导师：数理统计系马海强教授
 - 邮件：[bay237580157\@outlook.com](mailto:bay237580157@outlook.com){.email}
 
-## 许可证信息 {#许可证信息}
+## 许可证信息
 
 [MIT license](https://opensource.org/license/mit/)
 
